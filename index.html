@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nocturne — Privacy &amp; Support</title>
+<meta name="description" content="Privacy policy and support for Nocturne, 3D light compositions of real places for iPhone and iPad.">
+<meta name="theme-color" content="#06080a">
+<link rel="icon" href="icon.png">
+<style>
+  /* Same ink, panel and amber as the app, which is dark only: so is this page. */
+  :root {
+    color-scheme: dark;
+    --ink: #060809;
+    --panel: #111214;
+    --raised: #1d1e21;
+    --amber: #dea15c;
+    --text: #d3d5d6;
+    --bright: #f6f6f5;
+    --muted: #9a9ea1;
+    --line: #26282b;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --gutter: clamp(20px, 5vw, 56px);
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--ink); color: var(--text);
+    font: 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-inline: var(--gutter); }
+  p { margin: 0 0 14px; text-wrap: pretty; }
+  p:last-child { margin-bottom: 0; }
+  a { color: var(--amber); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; border-radius: 8px; }
+  h1, h2, h3 { font-family: var(--mono); font-weight: 300; color: var(--bright); text-wrap: balance; margin: 0; }
+
+  .hero { position: relative; overflow: hidden; background: #000; }
+  .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 90px; background: linear-gradient(transparent, var(--ink)); pointer-events: none; }
+  .masthead { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-block: 22px; }
+  .brand { display: flex; align-items: center; gap: 14px; font-family: var(--mono); }
+  .brand img { width: 52px; height: 52px; border-radius: 12px; display: block; }
+  .brand strong { display: block; font-size: 1.4375rem; line-height: 1.2; font-weight: 300; letter-spacing: -0.035em; color: var(--bright); }
+  .brand span { font-size: 0.8125rem; color: var(--muted); }
+  nav { display: flex; gap: 10px; }
+  nav a {
+    font: 500 0.875rem/1 var(--mono); color: var(--amber); text-decoration: none; white-space: nowrap;
+    background: rgb(17 18 20 / 0.86); border: 1px solid var(--line); border-radius: 999px; padding: 15px 18px;
+  }
+  nav a:hover { background: var(--amber); border-color: var(--amber); color: #14100a; }
+  .scene { display: block; width: 100%; height: auto; }
+  .intro { position: relative; z-index: 1; padding-block: 8px 44px; }
+  h1 { font-size: clamp(2rem, 1.35rem + 2.7vw, 3.25rem); line-height: 1.12; letter-spacing: -0.045em; margin-bottom: 20px; }
+  .promise { font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem); line-height: 1.5; color: var(--bright); max-width: 31em; }
+
+  .privacy { padding-block: 44px 64px; }
+  h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem); line-height: 1.15; letter-spacing: -0.04em; }
+  .updated { color: var(--muted); margin: 8px 0 30px; }
+  .entry { padding-block: 28px; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.125rem; font-weight: 500; line-height: 1.35; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .entry > div { max-width: 43rem; }
+
+  /* The app's controls panel, listing what one request carries. */
+  .request { margin: 0 0 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 22px; display: grid; gap: 22px; }
+  .request svg { display: block; width: 100%; max-width: 230px; height: auto; margin-inline: auto; }
+  .request h4 { margin: 0 0 6px; font: 500 0.9375rem/1.4 var(--mono); color: var(--bright); }
+  dl { margin: 0; font: 0.875rem/1.45 var(--mono); }
+  dl div { display: flex; justify-content: space-between; gap: 18px; padding-block: 11px; border-top: 1px solid var(--line); }
+  dl div:first-of-type { border-top: 0; }
+  dt { color: var(--text); flex: none; max-width: 45%; }
+  dd { margin: 0; color: var(--amber); text-align: right; }
+  dd.no { color: var(--muted); }
+
+  .services { list-style: none; margin: 0 0 18px; padding: 0; }
+  .services li { padding-block: 13px; border-top: 1px solid var(--line); }
+  .services li:last-child { border-bottom: 1px solid var(--line); }
+  .services strong { display: block; font: 500 0.9375rem/1.5 var(--mono); color: var(--bright); }
+
+  .support { background: var(--panel); border-block: 1px solid var(--line); }
+  .support .wrap { padding-block: 56px 64px; }
+  .support h2 { margin-bottom: 18px; }
+  .contact { max-width: 43rem; }
+  .mail {
+    display: inline-block; margin: 6px 0 20px; font: 600 1rem/1.3 var(--mono); color: #14100a; background: var(--amber);
+    text-decoration: none; border-radius: 999px; padding: 16px 26px; overflow-wrap: anywhere; text-align: center;
+  }
+  .mail:hover { background: #ecb878; }
+  .support h3 { margin: 40px 0 8px; }
+  .tips { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 56px; }
+  .tips li { position: relative; padding: 16px 0 16px 34px; border-top: 1px solid #2c2e32; }
+  /* the amber cross at the center of the area square */
+  .tips li::before {
+    content: ""; position: absolute; left: 2px; top: 23px; width: 15px; height: 15px;
+    background: linear-gradient(var(--amber), var(--amber)) center / 100% 1.5px no-repeat, linear-gradient(var(--amber), var(--amber)) center / 1.5px 100% no-repeat;
+  }
+  em { font-style: normal; color: var(--bright); }
+
+  footer { color: var(--muted); font-size: 0.875rem; padding-block: 30px 40px; }
+  footer p { max-width: 60rem; }
+  footer a { color: inherit; }
+
+  @media (min-width: 640px) {
+    .request { grid-template-columns: 200px minmax(0, 1fr); gap: 30px; align-items: center; padding: 26px 28px; }
+  }
+  @media (min-width: 900px) {
+    .hero { min-height: min(690px, 60vw); }
+    .scene {
+      position: absolute; right: max(0px, calc(50vw - 760px)); top: 68px; width: min(60vw, 840px);
+      -webkit-mask-image: linear-gradient(90deg, transparent 6%, #000 34%, #000 86%, transparent);
+              mask-image: linear-gradient(90deg, transparent 6%, #000 34%, #000 86%, transparent);
+    }
+    .intro { padding-block: clamp(70px, 9vw, 130px) 96px; }
+    .intro > * { max-width: 45%; }
+    .promise { max-width: 40%; }
+    .privacy { padding-block: 56px 96px; }
+    .entry { display: grid; grid-template-columns: 16.5rem minmax(0, 1fr); gap: 48px; padding-block: 36px; }
+    .tips { grid-template-columns: 1fr 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print {
+    :root { color-scheme: light; --text: #000; --bright: #000; --muted: #333; --amber: #000; --panel: #fff; --ink: #fff; --line: #bbb; }
+    .hero { background: none; min-height: 0; } .hero::after, .scene, nav, .request svg { display: none; }
+    .intro { padding-block: 0 20px; } .intro > *, .promise { max-width: none; } .mail { background: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap masthead">
+    <div class="brand">
+      <img src="icon.png" alt="" width="52" height="52">
+      <div><strong>Nocturne</strong><span>by DoudesukaBrotha</span></div>
+    </div>
+    <nav>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#support">Support</a>
+    </nav>
+  </div>
+  <img class="scene" src="opera-house-4k.jpg" width="1680" height="1260" alt="The Sydney Opera House and Harbour Bridge drawn with points of light, in a scene made with Nocturne.">
+  <div class="wrap intro">
+    <h1>Real places, drawn in points of light.</h1>
+    <p class="promise">Nocturne does not collect personal data and does not track you. It never asks for your location: you choose a place on the map, and the scene is built on your device.</p>
+  </div>
+</header>
+
+<main>
+  <section id="privacy" class="wrap privacy">
+    <h2>Privacy Policy</h2>
+    <p class="updated">Effective December 24, 2026</p>
+
+    <div class="entry">
+      <h3>Map data you download</h3>
+      <div>
+        <div class="request">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <g fill="none" stroke="#3a4650" stroke-width="2" stroke-linecap="round" stroke-dasharray=".1 6">
+              <path d="M4 132C48 120 70 146 104 128S160 84 196 92"/><path d="M4 150C52 138 76 164 112 146S166 104 196 112"/>
+              <path d="M30 6C38 60 22 100 44 194"/><path d="M150 4C140 52 166 96 152 196"/><path d="M4 48C60 58 120 34 196 52"/>
+            </g>
+            <rect x="50" y="50" width="100" height="100" fill="#dea15c" fill-opacity=".12" stroke="#dea15c" stroke-width="2.5"/>
+            <path d="M100 91v18M91 100h18" stroke="#dea15c" stroke-width="2.5"/>
+          </svg>
+          <div>
+            <h4>What a request carries</h4>
+            <dl>
+              <div><dt>Place</dt><dd>position of the square you chose</dd></div>
+              <div><dt>App</dt><dd>Nocturne, its version, iOS</dd></div>
+              <div><dt>Connection</dt><dd>your IP address and language setting</dd></div>
+              <div><dt>Name, account, your location</dt><dd class="no">never</dd></div>
+            </dl>
+          </div>
+        </div>
+        <p>When you generate a scene, Nocturne downloads public map data for the square you chose, directly from these free services:</p>
+        <ul class="services">
+          <li><strong>OpenFreeMap</strong>Buildings, roads, paths and water.</li>
+          <li><strong>Overpass API</strong>OpenStreetMap roof shapes, and the whole map when OpenFreeMap is not available. Nocturne uses the public servers overpass-api.de, overpass.private.coffee and overpass.kumi.systems.</li>
+          <li><strong>Terrain Tiles on Amazon Web Services</strong>Elevation of the ground.</li>
+          <li><strong>3DBAG</strong>Detailed buildings, only for places in the Netherlands.</li>
+          <li><strong>Project PLATEAU</strong>Detailed buildings, only for places in Tokyo.</li>
+        </ul>
+        <p>Like any internet connection, a request shows your device's IP address to the service that answers it, which handles it under its own policy. These requests do not pass through any server of ours, and we do not receive them.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <h3>Place search and the area map</h3>
+      <div>
+        <p>Choosing an area uses Apple Maps. The places you search for and the map you browse are handled by Apple under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <h3>Your location</h3>
+      <div>
+        <p>Nocturne never asks for or uses your device's location. You choose a place by searching or by moving the map.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <h3>Data stored on your device</h3>
+      <div>
+        <p>Your saved areas, the map data downloaded for them and your presets are kept inside the app on your device. Nocturne does not send them to us or to anyone else, and they are removed when you delete the app. You can delete a saved area at any time in <em>Choose area</em>, under <em>Saved</em>.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <h3>Videos and images you export</h3>
+      <div>
+        <p>Videos and still images are made on your device. If you save a video to Photos, Nocturne asks only for permission to add it: it cannot see the photos you already have. You decide where every export goes. Exported files also contain the credits of the map data used in the scene, never your location.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <h3>No accounts, analytics or advertising</h3>
+      <div>
+        <p>Nocturne has no sign-in, no analytics, no advertising and no third-party tracking.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <h3>Beta testing with TestFlight</h3>
+      <div>
+        <p>If you test Nocturne through Apple's TestFlight, Apple may share with us the information described in TestFlight's terms, such as crash reports, basic device information and any feedback or screenshots you choose to send. We use it only to fix problems and improve the app.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <h3>Contacting us</h3>
+      <div>
+        <p>If you write to us by email, we receive only what you choose to include, and we use it only to reply and improve the app.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <h3>Children</h3>
+      <div>
+        <p>Nocturne does not knowingly collect information from anyone, including children.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <h3>Changes</h3>
+      <div>
+        <p>If this policy changes, the updated version will be published on this page with a new effective date.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="support" class="support">
+    <div class="wrap">
+      <h2>Support</h2>
+      <div class="contact">
+        <p>Questions, problems or ideas? Write to us.</p>
+        <a class="mail" href="mailto:doudesukabrotha@gmail.com">doudesukabrotha@gmail.com</a>
+        <p>Please include your device model, your iOS version and the Nocturne version shown in the App Store or TestFlight. If you are testing through TestFlight, you can also take a screenshot and send it as feedback.</p>
+      </div>
+      <h3>Tips</h3>
+      <ul class="tips">
+        <li>A new area needs an internet connection. Areas you have saved open without one, and so does the included Sydney Opera House.</li>
+        <li>If a map service is busy, wait at least 30 seconds and try again, or choose a smaller square.</li>
+        <li>Drag with one finger to orbit, with two fingers to pan. Pinch or double-tap to zoom.</li>
+        <li>Choose <em>Pick focus point</em>, then tap the scene: that point stays sharp as the camera moves.</li>
+        <li>Double-tap a slider thumb to restore its default, or tap either side of it to move by 10.</li>
+        <li>Add keyframes in <em>Animate</em> to move the camera in your video. Without keyframes, the video holds the current view.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, available under the Open Database License. Map tiles © <a href="https://openmaptiles.org">OpenMapTiles</a>, served by <a href="https://openfreemap.org">OpenFreeMap</a>. Elevation from <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>. Netherlands buildings © <a href="https://docs.3dbag.nl/en/copyright/">3DBAG</a> by tudelft3d and 3DGI, CC BY 4.0. Tokyo buildings from <a href="https://www.mlit.go.jp/plateau/">Project PLATEAU</a>, MLIT Japan. Stars from the <a href="https://github.com/astronexus/HYG-Database">HYG Database</a>, CC BY-SA 4.0. Full credits are in the app.</p>
+  <p>© 2026 DoudesukaBrotha</p>
+</footer>
+</body>
+</html>
