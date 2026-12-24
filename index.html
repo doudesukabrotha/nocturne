@@ -49,11 +49,11 @@
   }
   nav a:hover { background: var(--amber); border-color: var(--amber); color: #14100a; }
   .scene { display: block; width: 100%; height: auto; }
-  .intro { position: relative; z-index: 1; padding-block: 8px 44px; }
+  .intro { position: relative; z-index: 1; padding-block: 8px 36px; }
   h1 { font-size: clamp(2rem, 1.35rem + 2.7vw, 3.25rem); line-height: 1.12; letter-spacing: -0.045em; margin-bottom: 20px; }
   .promise { font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem); line-height: 1.5; color: var(--bright); max-width: 31em; }
 
-  .privacy { padding-block: 44px 64px; }
+  .privacy { padding-block: 28px 64px; }
   h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem); line-height: 1.15; letter-spacing: -0.04em; }
   .updated { color: var(--muted); margin: 8px 0 30px; }
   .entry { padding-block: 28px; border-top: 1px solid var(--line); }
@@ -103,16 +103,17 @@
     .request { grid-template-columns: 200px minmax(0, 1fr); gap: 30px; align-items: center; padding: 26px 28px; }
   }
   @media (min-width: 900px) {
-    .hero { min-height: min(690px, 60vw); }
+    .hero { min-height: min(616px, 54vw); }
+    .hero::after { height: 48px; }
     .scene {
       position: absolute; right: max(0px, calc(50vw - 760px)); top: 68px; width: min(60vw, 840px);
       -webkit-mask-image: linear-gradient(90deg, transparent 6%, #000 34%, #000 86%, transparent);
               mask-image: linear-gradient(90deg, transparent 6%, #000 34%, #000 86%, transparent);
     }
-    .intro { padding-block: clamp(70px, 9vw, 130px) 96px; }
+    .intro { padding-block: clamp(70px, 9vw, 130px) 44px; }
     .intro > * { max-width: 45%; }
     .promise { max-width: 40%; }
-    .privacy { padding-block: 56px 96px; }
+    .privacy { padding-block: 28px 96px; }
     .entry { display: grid; grid-template-columns: 16.5rem minmax(0, 1fr); gap: 48px; padding-block: 36px; }
     .tips { grid-template-columns: 1fr 1fr; }
   }
