@@ -53,6 +53,9 @@
   h1 { font-size: clamp(2rem, 1.35rem + 2.7vw, 3.25rem); line-height: 1.12; letter-spacing: -0.045em; margin-bottom: 20px; }
   .promise { font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem); line-height: 1.5; color: var(--bright); max-width: 31em; }
 
+  .why { margin-top: 22px; font: 0.9375rem/1.5 var(--mono); color: var(--muted); }
+  .why span { display: block; color: var(--amber); }
+
   .privacy { padding-block: 28px 64px; }
   h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem); line-height: 1.15; letter-spacing: -0.04em; }
   .updated { color: var(--muted); margin: 8px 0 30px; }
@@ -71,10 +74,12 @@
   dd { margin: 0; color: var(--amber); text-align: right; }
   dd.no { color: var(--muted); }
 
-  .services { list-style: none; margin: 0 0 18px; padding: 0; }
-  .services li { padding-block: 13px; border-top: 1px solid var(--line); }
-  .services li:last-child { border-bottom: 1px solid var(--line); }
-  .services strong { display: block; font: 500 0.9375rem/1.5 var(--mono); color: var(--bright); }
+  /* One line for each service: the name, then what comes from it. */
+  .services { margin: 0 0 10px; border-block: 1px solid var(--line); }
+  .services div { justify-content: flex-start; gap: 14px; padding-block: 6px; }
+  .services dt { width: 8.5rem; max-width: none; color: var(--bright); }
+  .services dd { flex: 1; color: var(--text); text-align: left; font: 0.875rem/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .note { color: var(--muted); font-size: 0.8125rem; line-height: 1.5; margin-bottom: 18px; }
 
   .support { background: var(--panel); border-block: 1px solid var(--line); }
   .support .wrap { padding-block: 56px 64px; }
@@ -139,8 +144,9 @@
   </div>
   <img class="scene" src="lower-manhattan.jpg" width="1680" height="1260" alt="The Lower Manhattan skyline and the East River drawn with points of light, in a scene made with Nocturne.">
   <div class="wrap intro">
-    <h1>Real places, drawn in points of light.</h1>
-    <p class="promise">Nocturne does not collect personal data and does not track you. It never asks for your location: you choose a place on the map, and the scene is built on your device.</p>
+    <h1>The world made of light</h1>
+    <p class="promise">Nocturne doesn't collect personal data and doesn't track you. It never asks for your location: you pick a place on the map and the scene is built on your device.</p>
+    <p class="why">Why does this exist? <span>Because I thought it was cool.</span></p>
   </div>
 </header>
 
@@ -164,86 +170,87 @@
           <div>
             <h4>What a request carries</h4>
             <dl>
-              <div><dt>Place</dt><dd>position of the square you chose</dd></div>
+              <div><dt>Place</dt><dd>position of the square you picked</dd></div>
               <div><dt>App</dt><dd>Nocturne, its version, iOS</dd></div>
               <div><dt>Connection</dt><dd>your IP address and language setting</dd></div>
               <div><dt>Name, account, your location</dt><dd class="no">never</dd></div>
             </dl>
           </div>
         </div>
-        <p>When you generate a scene, Nocturne downloads public map data for the square you chose, directly from these free services:</p>
-        <ul class="services">
-          <li><strong>OpenFreeMap</strong>Buildings, roads, paths and water.</li>
-          <li><strong>Overpass API</strong>OpenStreetMap roof shapes, and the whole map when OpenFreeMap is not available. Nocturne uses the public server overpass.private.coffee. Test versions up to 0.1.0 (8) also use overpass-api.de and overpass.kumi.systems.</li>
-          <li><strong>Terrain Tiles on Amazon Web Services</strong>Elevation of the ground.</li>
-          <li><strong>3DBAG</strong>Detailed buildings, only for places in the Netherlands.</li>
-          <li><strong>Project PLATEAU</strong>Detailed buildings, only for places in Tokyo.</li>
-        </ul>
-        <p>Like any internet connection, a request shows your device's IP address to the service that answers it, which handles it under its own policy. These requests do not pass through any server of ours, and we do not receive them.</p>
+        <p>When you generate a scene, Nocturne downloads the map of the square you picked directly from these free services:</p>
+        <dl class="services">
+          <div><dt>OpenFreeMap</dt><dd>Buildings, roads, water</dd></div>
+          <div><dt>Overpass API</dt><dd>Roof shapes, backup map</dd></div>
+          <div><dt>Terrain Tiles</dt><dd>Ground elevation</dd></div>
+          <div><dt>3DBAG</dt><dd>Netherlands buildings only</dd></div>
+          <div><dt>Project PLATEAU</dt><dd>Tokyo buildings only</dd></div>
+        </dl>
+        <p class="note">Overpass API answers from overpass.private.coffee; for test versions up to 0.1.0 (8), also from overpass-api.de and overpass.kumi.systems. Terrain Tiles are on Amazon Web Services.</p>
+        <p>Like with any internet connection, the service that answers can see your IP address and handles it under its own policy. Nothing goes through a server of mine because I don't have one, so I never see these requests.</p>
       </div>
     </div>
 
     <div class="entry">
       <h3>Place search and the area map</h3>
       <div>
-        <p>Choosing an area uses Apple Maps. The places you search for and the map you browse are handled by Apple under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</p>
+        <p>The map where you pick a place is Apple Maps. What you search for and the map you look at are handled by Apple under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</p>
       </div>
     </div>
 
     <div class="entry">
       <h3>Your location</h3>
       <div>
-        <p>Nocturne never asks for or uses your device's location. You choose a place by searching or by moving the map.</p>
+        <p>Nocturne never asks for your location and never uses it. You pick a place by searching for it or by moving the map.</p>
       </div>
     </div>
 
     <div class="entry">
       <h3>Data stored on your device</h3>
       <div>
-        <p>Your saved areas, the map data downloaded for them, your saved scenes and your presets are kept inside the app on your device. Nocturne does not send them to us or to anyone else, and they are removed when you delete the app. You can delete a saved area at any time in <em>Choose area</em>, under <em>Saved</em>, and a saved scene in the bookmark menu, under <em>Delete scene</em>.</p>
-        <p>If you back up your device, for example with iCloud, the backup includes your saved scenes, your presets and the scene you were working on. The backup is made by Apple's system, not by Nocturne, and we have no access to it. Saved areas and their map data are left out of it.</p>
+        <p>Your saved areas with their maps, your saved scenes and your presets stay inside the app on your device. Nocturne doesn't send them to me or to anybody else, and they are gone when you delete the app. To delete a saved area go to <em>Choose area</em>, under <em>Saved</em>. To delete a saved scene tap the bookmark, then <em>Delete scene</em>.</p>
+        <p>If you back up your device, with iCloud for example, your saved scenes, your presets and the scene you were working on will be in the backup. That is Apple's system, not Nocturne, and I can't see it. Saved areas and their maps are left out.</p>
       </div>
     </div>
 
     <div class="entry">
       <h3>Videos and images you export</h3>
       <div>
-        <p>Videos and still images are made on your device. If you save a video to Photos, Nocturne asks only for permission to add it: it cannot see the photos you already have. You decide where every export goes. Exported files also contain the credits of the map data used in the scene, never your location.</p>
+        <p>Videos and still images are made on your device and you decide where they go. If you save a video to Photos, Nocturne only asks for permission to add it. It can't see the pictures you already have. The files also contain the credits for the map data, never your location.</p>
       </div>
     </div>
 
     <div class="entry">
       <h3>No accounts, analytics or advertising</h3>
       <div>
-        <p>Nocturne has no sign-in, no analytics, no advertising and no third-party tracking.</p>
+        <p>No sign-in, no analytics, no advertising and no third-party tracking.</p>
       </div>
     </div>
 
     <div class="entry">
       <h3>Beta testing with TestFlight</h3>
       <div>
-        <p>If you test Nocturne through Apple's TestFlight, Apple may share with us the information described in TestFlight's terms, such as crash reports, basic device information and any feedback or screenshots you choose to send. We use it only to fix problems and improve the app.</p>
+        <p>If you test Nocturne with TestFlight, Apple may share with me the information described in TestFlight's terms, like crash reports, basic device information and any feedback or screenshots you decide to send. I only use it to fix problems and make the app better.</p>
       </div>
     </div>
 
     <div class="entry">
-      <h3>Contacting us</h3>
+      <h3>Writing to me</h3>
       <div>
-        <p>If you write to us by email, we receive only what you choose to include, and we use it only to reply and improve the app.</p>
+        <p>If you send me an email I only get what you put in it, and I only use it to reply and make the app better.</p>
       </div>
     </div>
 
     <div class="entry">
       <h3>Children</h3>
       <div>
-        <p>Nocturne does not knowingly collect information from anyone, including children.</p>
+        <p>Nocturne doesn't knowingly collect information from anybody, children included.</p>
       </div>
     </div>
 
     <div class="entry">
       <h3>Changes</h3>
       <div>
-        <p>If this policy changes, the updated version will be published on this page with a new effective date.</p>
+        <p>If this policy changes you will find the new version on this page, with a new effective date.</p>
       </div>
     </div>
   </section>
@@ -252,19 +259,19 @@
     <div class="wrap">
       <h2>Support</h2>
       <div class="contact">
-        <p>Questions, problems or ideas? Write to us.</p>
+        <p>Questions, problems or ideas? Write to me.</p>
         <a class="mail" href="mailto:doudesukabrotha@gmail.com">doudesukabrotha@gmail.com</a>
-        <p>Please include your device model, your iOS version and the Nocturne version shown in the App Store or TestFlight. If you are testing through TestFlight, you can also take a screenshot and send it as feedback.</p>
+        <p>Tell me which device you have, your iOS version and the version of Nocturne you see in the App Store or TestFlight. If you are testing with TestFlight you can also take a screenshot and send it as feedback.</p>
       </div>
       <h3>Tips</h3>
       <ul class="tips">
-        <li>A new area needs an internet connection. Areas you have saved open without one, and so does the scene the app starts with.</li>
-        <li>If a map service is busy, wait at least 30 seconds and try again, or choose a smaller square.</li>
-        <li>Drag with one finger to orbit, with two fingers to pan. Pinch or double-tap to zoom.</li>
-        <li>Choose <em>Pick focus point</em>, then tap the scene: that point stays sharp as the camera moves.</li>
-        <li>Turn on <em>Moon</em> in <em>Sky</em>, then drag it to move it and pinch it to change its size.</li>
-        <li>Double-tap a slider thumb to restore its default, or tap either side of it to move by 10.</li>
-        <li>Add keyframes in <em>Animate</em> to move the camera in your video. Without keyframes, the video holds the current view.</li>
+        <li>A new area needs an internet connection. The ones you saved open without it, and so does the scene the app starts with.</li>
+        <li>If a map service is busy, wait at least 30 seconds and try again, or pick a smaller square.</li>
+        <li>Drag with one finger to orbit and with two to pan. Pinch or double-tap to zoom.</li>
+        <li>Tap <em>Pick focus point</em>, then tap the scene. That point stays sharp when the camera moves.</li>
+        <li>Turn on <em>Moon</em> in <em>Sky</em>, then drag it around or pinch it to change its size.</li>
+        <li>Double-tap the handle of a slider to reset it, or tap beside it to move the value by 10.</li>
+        <li>Add keyframes in <em>Animate</em> to move the camera. Without them the video just holds the current view.</li>
       </ul>
     </div>
   </section>
