@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nocturne — Privacy &amp; Support</title>
-<meta name="description" content="Privacy policy and support for Nocturne, 3D light compositions of real places for iPhone and iPad.">
-<meta name="theme-color" content="#06080a">
-<link rel="icon" href="icon.png">
+<title>Nocturne — The world, made of light</title>
+<meta name="description" content="Choose a place in the world and see it turned into a night landscape made of points of light. Free, for iPhone and iPad. Privacy policy and support are on this page.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Nocturne">
+<meta property="og:description" content="Choose a place in the world and see it turned into a night landscape made of points of light.">
+<meta property="og:image" content="https://doudesukabrotha.github.io/nocturne/share.jpg">
+<meta property="og:url" content="https://doudesukabrotha.github.io/nocturne/">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <style>
   /* Same ink, panel and amber as the app, which is dark only: so is this page. */
   :root {
@@ -35,9 +40,8 @@
   :focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; border-radius: 8px; }
   h1, h2, h3 { font-family: var(--mono); font-weight: 300; color: var(--bright); text-wrap: balance; margin: 0; }
 
-  .hero { position: relative; overflow: hidden; background: #000; }
-  .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 90px; background: linear-gradient(transparent, var(--ink)); pointer-events: none; }
-  .masthead { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-block: 22px; }
+  .masthead { position: relative; z-index: 2; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-block: 22px; }
   .brand { display: flex; align-items: center; gap: 14px; font-family: var(--mono); }
   .brand img { width: 52px; height: 52px; border-radius: 12px; display: block; }
   .brand strong { display: block; font-size: 1.4375rem; line-height: 1.2; font-weight: 300; letter-spacing: -0.035em; color: var(--bright); }
@@ -48,14 +52,6 @@
     background: rgb(17 18 20 / 0.86); border: 1px solid var(--line); border-radius: 999px; padding: 15px 18px;
   }
   nav a:hover { background: var(--amber); border-color: var(--amber); color: #14100a; }
-  .scene { display: block; width: 100%; height: auto; }
-  .intro { position: relative; z-index: 1; padding-block: 8px 36px; }
-  h1 { font-size: clamp(2rem, 1.35rem + 2.7vw, 3.25rem); line-height: 1.12; letter-spacing: -0.045em; margin-bottom: 20px; }
-  .promise { font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem); line-height: 1.5; color: var(--bright); max-width: 31em; }
-
-  .why { margin-top: 22px; font: 0.9375rem/1.5 var(--mono); color: var(--muted); }
-  .why span { display: block; color: var(--amber); }
-
   .privacy { padding-block: 28px 64px; }
   h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem); line-height: 1.15; letter-spacing: -0.04em; }
   .updated { color: var(--muted); margin: 8px 0 30px; }
@@ -107,53 +103,215 @@
   @media (min-width: 640px) {
     .request { grid-template-columns: 200px minmax(0, 1fr); gap: 30px; align-items: center; padding: 26px 28px; }
   }
+
+  /* The opening: a video made with the app */
+  .hero { position: relative; background: #000; overflow: hidden; }
+  .film { position: relative; margin-top: -24px; height: min(133vw, 74vh); min-height: 420px; overflow: hidden; background: url(tall.webp) 50% 82% / cover content-box; padding-bottom: 4px; }
+  /* the last 4 points stay empty: at the very edge the picture would show through the fade */
+  .film video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 82%; }
+  .film::after { content: ""; position: absolute; inset: auto 0 -2px; height: 92px; background: linear-gradient(transparent, #000 92%); pointer-events: none; }
+  .pause {
+    position: absolute; z-index: 2; right: var(--gutter); bottom: 14px; min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+    font: 500 0.8125rem/1 var(--mono); color: var(--text); background: rgb(17 18 20 / 0.8); border: 1px solid var(--line);
+  }
+  .intro { position: relative; z-index: 1; padding-block: 6px 52px; }
+  h1 span { color: var(--amber); }
+  h1 { font-size: clamp(2.125rem, 1.35rem + 2.9vw, 3.5rem); line-height: 1.1; letter-spacing: -0.045em; margin-bottom: 18px; }
+  .lead { font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem); line-height: 1.5; color: var(--bright); max-width: 30em; }
+  .why { margin-top: 20px; font: 0.9375rem/1.5 var(--mono); color: var(--muted); }
+  .why span { display: block; color: var(--amber); }
+  .store {
+    display: inline-block; margin-top: 24px; font: 600 1rem/1.3 var(--mono); color: #14100a; background: var(--amber);
+    text-decoration: none; border-radius: 999px; padding: 16px 26px;
+  }
+
+  /* What it does */
+  .part { padding-block: 60px; }
+  .part h2, .over h2 { margin-bottom: 14px; }
+  .part p, .over p { max-width: 40rem; }
+  img { display: block; max-width: 100%; height: auto; }
+  figure { margin: 0; }
+  figcaption { padding-top: 10px; font: 0.875rem/1.45 var(--mono); color: var(--muted); }
+  .places { display: grid; gap: 26px; margin-top: 32px; }
+  .places img { width: 100%; border-radius: 14px; }
+  /* One picture at a time, chosen with a switch. It works without scripts. */
+  .swap { margin-top: 28px; }
+  .swap input { position: absolute; opacity: 0; pointer-events: none; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tabs label {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer; user-select: none; -webkit-user-select: none;
+    font: 500 0.875rem/1 var(--mono); color: var(--amber); background: var(--panel); border: 1px solid var(--line); transition: color 0.2s, background 0.2s;
+  }
+  .stage { display: grid; align-items: center; justify-items: center; }
+  .stage > * { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.45s, visibility 0.45s; }
+  .swap input:nth-of-type(1):checked ~ .stage > :nth-child(1), .swap input:nth-of-type(2):checked ~ .stage > :nth-child(2), .swap input:nth-of-type(3):checked ~ .stage > :nth-child(3) { opacity: 1; visibility: visible; }
+  .swap input:nth-of-type(1):checked ~ .tabs :nth-child(1), .swap input:nth-of-type(2):checked ~ .tabs :nth-child(2), .swap input:nth-of-type(3):checked ~ .tabs :nth-child(3) { color: #14100a; background: var(--amber); border-color: var(--amber); }
+  .swap input:nth-of-type(1):focus-visible ~ .tabs :nth-child(1), .swap input:nth-of-type(2):focus-visible ~ .tabs :nth-child(2), .swap input:nth-of-type(3):focus-visible ~ .tabs :nth-child(3) { outline: 2px solid var(--bright); outline-offset: 3px; }
+  .looks .stage img { width: 100%; border-radius: 14px; }
+  .part .under { padding-top: 10px; font: 0.875rem/1.45 var(--mono); color: var(--muted); }
+  .iphone { width: min(72%, 320px); } .duo { width: min(100%, 880px); } .ipad { width: min(100%, 900px); }
+  .wide { position: relative; background: #000; }
+  .wide > img { width: 100%; }
+  .over { padding-block: 22px 60px; }
+  .two { display: grid; gap: 48px; }
+  .free { border-block: 1px solid var(--line); background: var(--panel); }
+  .free p { padding-block: 34px; font: 300 clamp(1.25rem, 1rem + 1.3vw, 1.875rem)/1.4 var(--mono); letter-spacing: -0.03em; color: var(--bright); text-wrap: balance; }
+
+  .privacy { padding-block: 64px; }
+  .privacy .promise { font-size: 1.125rem; line-height: 1.55; color: var(--bright); max-width: 43rem; margin-bottom: 30px; }
+  .privacy .updated { margin-bottom: 18px; }
+
+  @media (min-width: 600px) { .film { background-position: 50% 42%; } .film video { object-position: 50% 42%; } }
+  @media (min-width: 700px) { .places { grid-template-columns: 1fr 1fr; gap: 30px 24px; } .two { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 900px) {
-    .hero { min-height: min(616px, 54vw); }
-    .hero::after { height: 48px; }
-    .scene {
-      position: absolute; right: max(0px, calc(50vw - 760px)); top: 68px; width: min(60vw, 840px);
-      -webkit-mask-image: linear-gradient(90deg, transparent 6%, #000 34%, #000 86%, transparent);
-              mask-image: linear-gradient(90deg, transparent 6%, #000 34%, #000 86%, transparent);
-    }
-    .intro { padding-block: clamp(70px, 9vw, 130px) 44px; }
-    .intro > * { max-width: 45%; }
-    .promise { max-width: 40%; }
-    .privacy { padding-block: 28px 96px; }
-    .entry { display: grid; grid-template-columns: 16.5rem minmax(0, 1fr); gap: 48px; padding-block: 36px; }
+    .masthead { position: absolute; inset: 0 0 auto; }
+    .film { margin: 0; height: clamp(540px, 56.25vw, 88vh); background: url(wide.webp) 50% 40% / cover content-box; }
+    .film video { object-position: 50% 40%; }
+    .hero::before { content: ""; position: absolute; z-index: 1; inset: 0 42% 0 0; background: linear-gradient(90deg, rgb(0 0 0 / 0.85) 42%, transparent); pointer-events: none; }
+    .intro { position: absolute; inset: auto 0 0; padding-block: 0 72px; }
+    .intro .wrap > * { max-width: 24rem; } .intro .wrap > h1 { max-width: 30rem; }
+    .part { padding-block: 88px; }
+    .wide > img { height: min(56.25vw, 820px); object-fit: cover; }
+    .wide::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgb(0 0 0 / 0.85)); }
+    .over { position: absolute; inset: auto 0 0; padding-block: 0 56px; }
+    .entry { display: grid; grid-template-columns: 16.5rem minmax(0, 1fr); gap: 48px; padding-block: 32px; }
     .tips { grid-template-columns: 1fr 1fr; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .stage > *, .tabs label { transition: none; } }
   @media print {
     :root { color-scheme: light; --text: #000; --bright: #000; --muted: #333; --amber: #000; --panel: #fff; --ink: #fff; --line: #bbb; }
-    .hero { background: none; min-height: 0; } .hero::after, .scene, nav, .request svg { display: none; }
-    .intro { padding-block: 0 20px; } .intro > *, .promise { max-width: none; } .mail { background: none; padding: 0; }
+    .film, .part, .wide, .free, nav, .request svg { display: none; } .hero { background: none; } .hero::before { display: none; }
+    .masthead, .intro { position: static; } .intro .wrap > * { max-width: none; } .mail { background: none; padding: 0; }
   }
 </style>
 </head>
 <body>
 <header class="hero">
-  <div class="wrap masthead">
+  <div class="masthead"><div class="wrap bar">
     <div class="brand">
       <img src="icon.png" alt="" width="52" height="52">
       <div><strong>Nocturne</strong><span>by DoudesukaBrotha</span></div>
     </div>
     <nav>
-      <a href="#privacy">Privacy Policy</a>
       <a href="#support">Support</a>
+      <a href="#privacy">Privacy Policy</a>
     </nav>
+  </div></div>
+  <div class="film">
+    <video autoplay muted loop playsinline aria-label="The camera moves around Mont-Saint-Michel, drawn with points of light, while the moon goes behind the spire.">
+      <source media="(max-width: 899px)" src="tall.mp4" type='video/mp4; codecs="hvc1.2.4.L150.B0"'>
+      <source media="(max-width: 899px)" src="tall-h264.mp4" type="video/mp4">
+      <source src="wide.mp4" type='video/mp4; codecs="hvc1.2.4.L150.B0"'>
+      <source src="wide-h264.mp4" type="video/mp4">
+    </video>
+    <button class="pause" type="button">Pause</button>
   </div>
-  <img class="scene" src="lower-manhattan.jpg" width="1680" height="1260" alt="The Lower Manhattan skyline and the East River drawn with points of light, in a scene made with Nocturne.">
-  <div class="wrap intro">
-    <h1>The world made of light</h1>
-    <p class="promise">Nocturne doesn't collect personal data and doesn't track you. It never asks for your location: you pick a place on the map and the scene is built on your device.</p>
+  <div class="intro"><div class="wrap">
+    <h1>The world, <span>made of light</span></h1>
+    <p class="lead">Choose a place in the world and see it turned into a night landscape made of points of light. Animate the camera and export images or videos.</p>
     <p class="why">Why does this exist? <span>Because I thought it was cool.</span></p>
-  </div>
+  </div></div>
 </header>
 
 <main>
+  <section class="wrap part">
+    <h2>Pick a place</h2>
+    <p>Search for a city or a landmark, or just move the map around, and pick a square from 600 m to 3.2 km wide. Nocturne downloads buildings, streets, water and terrain and rebuilds them in 3D on your device. You can save up to 48 areas and open them again offline. No jet lag.</p>
+    <div class="places">
+      <figure><img src="marco.webp" width="1440" height="810" loading="lazy" alt="The bell tower and the Doge's Palace in Venice drawn with points of light, seen from the water."><figcaption>St. Mark's Square, Venice</figcaption></figure>
+      <figure><img src="arun.webp" width="1440" height="810" loading="lazy" alt="The tall central tower of Wat Arun drawn with points of light, with the houses in front blurred."><figcaption>Wat Arun, Bangkok</figcaption></figure>
+      <figure><img src="chichen.webp" width="1440" height="810" loading="lazy" alt="The stepped pyramid of Chichén Itzá drawn with points of light."><figcaption>El Castillo, Chichén Itzá</figcaption></figure>
+      <figure><img src="golden.webp" width="1440" height="810" loading="lazy" alt="The Golden Temple in focus, with the buildings behind it blurred."><figcaption>Golden Temple, Amritsar</figcaption></figure>
+      <figure><img src="giza.webp" width="1440" height="810" loading="lazy" alt="Two of the pyramids of Giza, with amber trails along the paths."><figcaption>Pyramids of Giza</figcaption></figure>
+      <figure><img src="angkor.webp" width="1440" height="810" loading="lazy" alt="The towers of Angkor Wat in focus, with the galleries in front blurred."><figcaption>Angkor Wat, Cambodia</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap part">
+    <h2>Change the look</h2>
+    <p>Pick the colors, how many points there are and how much they glow. Add trails of light along the streets, a moon you can drag around, or fireworks. If you go too far, double-tap a slider to reset it.</p>
+    <div class="swap looks" role="group" aria-label="Three looks of the same castle">
+      <input type="radio" name="look" id="look-1" checked><input type="radio" name="look" id="look-2"><input type="radio" name="look" id="look-3">
+      <div class="tabs"><label for="look-1">Sensible version</label><label for="look-2">Less sensible version</label><label for="look-3">Why not</label></div>
+      <div class="stage">
+        <img src="look1.webp" width="1920" height="1080" loading="lazy" alt="Neuschwanstein Castle in pale blue points of light.">
+        <img src="look2.webp" width="1920" height="1080" loading="lazy" alt="The same castle in orange.">
+        <img src="look3.webp" width="1920" height="1080" loading="lazy" alt="The same castle in purple, with fireworks above it.">
+      </div>
+      <p class="under">Neuschwanstein Castle, Germany</p>
+    </div>
+  </section>
+
+  <section class="wrap part devices">
+    <h2>iPhone, iPhone&nbsp;Duo, iPad</h2>
+    <p>It's the same app on all three. On an iPad or an open Duo the controls sit next to the scene, so you see more of it.</p>
+    <div class="swap" role="group" aria-label="Nocturne on three devices">
+      <input type="radio" name="device" id="device-1" checked><input type="radio" name="device" id="device-2"><input type="radio" name="device" id="device-3">
+      <div class="tabs"><label for="device-1">iPhone</label><label for="device-2">iPhone Duo</label><label for="device-3">iPad</label></div>
+      <div class="stage">
+        <img class="iphone" src="iphone.webp" width="900" height="1855" loading="lazy" alt="Nocturne on an iPhone: Santa Maria della Salute in Venice above the Look panel.">
+        <img class="duo" src="duo.webp" width="2200" height="1576" loading="lazy" alt="Nocturne on an open iPhone Duo: the same church on the left, the Look panel on the right.">
+        <img class="ipad" src="ipad.webp" width="2200" height="1565" loading="lazy" alt="Nocturne on an iPad: the same church, with the Look panel on the right.">
+      </div>
+    </div>
+  </section>
+
+  <section class="wide">
+    <img src="focus.webp" width="1600" height="900" loading="lazy" alt="Wat Arun in Bangkok: the towers are sharp, the city behind and the steps in front are out of focus.">
+    <div class="over"><div class="wrap">
+      <h2>Use it like a camera</h2>
+      <p>Tap a point to keep it in focus and set how blurry the rest gets. The lens goes from 14 to 200 mm. There are three bokeh shapes.</p>
+    </div></div>
+  </section>
+
+  <section class="wide">
+    <img src="text.webp" width="1600" height="900" loading="lazy" alt="The word AHOJ, made of points of light, standing on Charles Bridge in Prague and reflected in the river.">
+    <div class="over"><div class="wrap">
+      <h2>Write in the scene</h2>
+      <p>Put words among the buildings, made of points or solid, in eleven typefaces. They go out of focus and reflect in the water like everything else. This one says hi in Czech.</p>
+    </div></div>
+  </section>
+
+  <section class="wrap part two">
+    <div>
+      <h2>Move the camera, then export</h2>
+      <p>Add up to 12 keyframes and press play to see the move. Videos go from 3 to 30 seconds and up to 4K, in portrait, square or landscape, with HDR and motion blur if you want them.</p>
+      <p>The video at the top of this page needed two keyframes.</p>
+    </div>
+    <div>
+      <h2>Good to know</h2>
+      <p>A new area needs an internet connection and uses free public map services, which are busy at times. If that happens, wait a bit and try again.</p>
+      <p>Some buildings may be missing or have an estimated height. The trails don't show real traffic, so don't plan your commute with them.</p>
+    </div>
+  </section>
+
+  <section class="free"><div class="wrap"><p>Nocturne is free and works on iPhone and iPad. No account, no ads, no tracking, no money changing hands.</p></div></section>
+
+  <section id="support" class="support">
+    <div class="wrap">
+      <h2>Support</h2>
+      <div class="contact">
+        <p>Questions, problems or ideas? Write to me.</p>
+        <a class="mail" href="mailto:doudesukabrotha@gmail.com">doudesukabrotha@gmail.com</a>
+        <p>Tell me which device you have, your iOS version and the version of Nocturne you see in the App Store or TestFlight. If you are testing with TestFlight you can also take a screenshot and send it as feedback.</p>
+      </div>
+      <h3>Tips</h3>
+      <ul class="tips">
+        <li>A new area needs an internet connection. The ones you saved open without it, and so does the scene the app starts with.</li>
+        <li>If a map service is busy, wait at least 30 seconds and try again, or pick a smaller square.</li>
+        <li>Drag with one finger to orbit and with two to pan. Pinch or double-tap to zoom.</li>
+        <li>Tap <em>Pick focus point</em>, then tap the scene. That point stays sharp when the camera moves.</li>
+        <li>Turn on <em>Moon</em> in <em>Sky</em>, then drag it around or pinch it to change its size.</li>
+        <li>Double-tap the handle of a slider to reset it, or tap beside it to move the value by 10.</li>
+        <li>Add keyframes in <em>Animate</em> to move the camera. Without them the video just holds the current view.</li>
+      </ul>
+    </div>
+  </section>
+
   <section id="privacy" class="wrap privacy">
     <h2>Privacy Policy</h2>
     <p class="updated">Effective January 1, 2027</p>
+    <p class="promise">Nocturne doesn't collect personal data and doesn't track you. It never asks for your location: you pick a place on the map and the scene is built on your device.</p>
 
     <div class="entry">
       <h3>Map data you download</h3>
@@ -254,32 +412,20 @@
       </div>
     </div>
   </section>
-
-  <section id="support" class="support">
-    <div class="wrap">
-      <h2>Support</h2>
-      <div class="contact">
-        <p>Questions, problems or ideas? Write to me.</p>
-        <a class="mail" href="mailto:doudesukabrotha@gmail.com">doudesukabrotha@gmail.com</a>
-        <p>Tell me which device you have, your iOS version and the version of Nocturne you see in the App Store or TestFlight. If you are testing with TestFlight you can also take a screenshot and send it as feedback.</p>
-      </div>
-      <h3>Tips</h3>
-      <ul class="tips">
-        <li>A new area needs an internet connection. The ones you saved open without it, and so does the scene the app starts with.</li>
-        <li>If a map service is busy, wait at least 30 seconds and try again, or pick a smaller square.</li>
-        <li>Drag with one finger to orbit and with two to pan. Pinch or double-tap to zoom.</li>
-        <li>Tap <em>Pick focus point</em>, then tap the scene. That point stays sharp when the camera moves.</li>
-        <li>Turn on <em>Moon</em> in <em>Sky</em>, then drag it around or pinch it to change its size.</li>
-        <li>Double-tap the handle of a slider to reset it, or tap beside it to move the value by 10.</li>
-        <li>Add keyframes in <em>Animate</em> to move the camera. Without them the video just holds the current view.</li>
-      </ul>
-    </div>
-  </section>
 </main>
 
 <footer class="wrap">
   <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, available under the Open Database License. Map tiles © <a href="https://openmaptiles.org">OpenMapTiles</a>, served by <a href="https://openfreemap.org">OpenFreeMap</a>. Elevation from <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>. Netherlands buildings © <a href="https://docs.3dbag.nl/en/copyright/">3DBAG</a> by tudelft3d and 3DGI, CC BY 4.0. Tokyo buildings from <a href="https://www.mlit.go.jp/plateau/">Project PLATEAU</a>, MLIT Japan. Stars from the <a href="https://github.com/astronexus/HYG-Database">HYG Database</a>, CC BY-SA 4.0. Full credits are in the app.</p>
   <p>© 2026 DoudesukaBrotha</p>
 </footer>
+<script>
+  // The video stops on request, and does not start for who prefers less motion.
+  const film = document.querySelector("video"), button = document.querySelector(".pause");
+  const name = () => { button.textContent = film.paused ? "Play" : "Pause"; };
+  film.addEventListener("play", name); film.addEventListener("pause", name);
+  button.addEventListener("click", () => { film.paused ? film.play() : film.pause(); });
+  matchMedia("(max-width: 899px)").addEventListener("change", () => { const moving = !film.paused; film.load(); if (moving) film.play(); });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { film.removeAttribute("autoplay"); film.pause(); name(); }
+</script>
 </body>
 </html>
